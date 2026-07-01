@@ -239,7 +239,7 @@ Learning & Culture | Meratus Academy`);
           <p style={{ color: 'var(--text-muted)' }}>Secure Server-Synced Dashboard</p>
         </div>
         <div style={{ display: 'flex', gap: '1rem' }}>
-          <button className="btn" onClick={exportToCSV} style={{ background: '#F1F5F9', color: '#334155', boxShadow: 'none' }}>
+          <button className="btn" onClick={exportToCSV} style={{ background: 'var(--surface)', border: '1px solid var(--surface-border)', color: 'var(--text-dark)' }}>
             Export CSV
           </button>
           <button className="btn" onClick={openEmailModal} disabled={selectedIds.size === 0}>
@@ -292,7 +292,7 @@ Learning & Culture | Meratus Academy`);
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
           <Filter size={20} color="var(--primary)" />
           <h3 style={{ margin: 0 }}>Filter Employee Data</h3>
-          <button className="btn" onClick={clearFilters} style={{ marginLeft: 'auto', padding: '0.4rem 0.8rem', fontSize: '0.8rem', background: '#F1F5F9', color: '#64748B', boxShadow: 'none' }}>
+          <button className="btn" onClick={clearFilters} style={{ marginLeft: 'auto', padding: '0.4rem 0.8rem', fontSize: '0.8rem', background: 'var(--surface)', border: '1px solid var(--surface-border)', color: 'var(--text-muted)' }}>
             Clear Filters
           </button>
         </div>
@@ -408,7 +408,7 @@ Learning & Culture | Meratus Academy`);
                     </td>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                        <div style={{ width: '36px', height: '36px', minWidth: '36px', borderRadius: '50%', background: '#EFF6FF', color: 'var(--primary)', border: '1px solid #BFDBFE', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '0.85rem' }}>
+                        <div style={{ width: '36px', height: '36px', minWidth: '36px', borderRadius: '4px', background: '#EFF6FF', color: 'var(--primary)', border: '1px solid #BFDBFE', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '0.85rem' }}>
                           {initials}
                         </div>
                         <div>
@@ -425,13 +425,13 @@ Learning & Culture | Meratus Academy`);
                         <span style={{ fontWeight: '700', color: 'var(--text-dark)' }}>{completedCount} / 12 Taken</span>
                         <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-muted)' }}>{progressPct}%</span>
                       </div>
-                      <div style={{ width: '100%', height: '6px', background: '#E2E8F0', borderRadius: '3px', marginBottom: '0.75rem', overflow: 'hidden' }}>
-                        <div style={{ width: `${progressPct}%`, height: '100%', background: progressPct === 100 ? '#10B981' : 'var(--primary)', borderRadius: '3px' }} />
+                      <div style={{ width: '100%', height: '6px', background: '#E4E4E7', borderRadius: '2px', marginBottom: '0.75rem', overflow: 'hidden' }}>
+                        <div style={{ width: `${progressPct}%`, height: '100%', background: progressPct === 100 ? 'var(--success)' : 'var(--primary)', borderRadius: '2px' }} />
                       </div>
                       {!user.completed && user.missingModules && (
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                           {user.missingModules.map(mod => (
-                            <span key={mod} style={{ background: '#FEE2E2', color: '#B91C1C', padding: '4px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 600 }}>
+                            <span key={mod} style={{ background: 'var(--danger-bg)', color: 'var(--danger)', padding: '4px 6px', borderRadius: '4px', fontSize: '0.7rem', fontWeight: 600, border: '1px solid var(--danger-border)' }}>
                               Missing: {mod}
                             </span>
                           ))}
@@ -440,7 +440,7 @@ Learning & Culture | Meratus Academy`);
                       {user.completed && !user.allPassed && user.failedModules && (
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '6px' }}>
                           {user.failedModules.map(mod => (
-                            <span key={mod} style={{ background: '#FEF3C7', color: '#B45309', padding: '4px 8px', borderRadius: '6px', fontSize: '0.75rem', fontWeight: 600 }}>
+                            <span key={mod} style={{ background: '#FEF3C7', color: '#B45309', padding: '4px 6px', borderRadius: '4px', fontSize: '0.7rem', fontWeight: 600, border: '1px solid #FDE68A' }}>
                               Failed: {mod}
                             </span>
                           ))}
@@ -449,11 +449,11 @@ Learning & Culture | Meratus Academy`);
                     </td>
                     <td>
                       {user.allPassed ? (
-                        <span className="badge badge-success">Passed All 12</span>
+                        <span className="badge" style={{ background: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0', padding: '4px 8px', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 600 }}>Passed All 12</span>
                       ) : user.completed ? (
-                        <span className="badge" style={{ background: '#FEF3C7', color: '#B45309', border: '1px solid #FDE68A' }}>Not Passed</span>
+                        <span className="badge" style={{ background: '#FEF3C7', color: '#B45309', border: '1px solid #FDE68A', padding: '4px 8px', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 600 }}>Not Passed</span>
                       ) : (
-                        <span className="badge badge-danger">Not Yet Completed</span>
+                        <span className="badge" style={{ background: 'var(--danger-bg)', color: 'var(--danger)', border: '1px solid var(--danger-border)', padding: '4px 8px', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 600 }}>Not Yet Completed</span>
                       )}
                     </td>
                   </tr>
@@ -472,7 +472,7 @@ Learning & Culture | Meratus Academy`);
               <h2 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-dark)' }}>
                 <Mail /> Review Email Draft
               </h2>
-              <button className="btn" onClick={() => setShowEmailModal(false)} style={{ padding: '0.5rem', background: '#F1F5F9', color: '#64748B', boxShadow: 'none' }}>
+              <button className="btn" onClick={() => setShowEmailModal(false)} style={{ padding: '0.5rem', background: 'var(--surface)', border: '1px solid var(--surface-border)', color: 'var(--text-muted)' }}>
                 ✕
               </button>
             </div>
